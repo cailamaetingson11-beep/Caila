@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Web Layout </title>
+<style>
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: white;
+    min-height: 300px;
+}
+
+.sidebar {
+    width: 30%;
+    background-color: green;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar ul li a:hover {
+    background-color: lightgreen; /* Idinagdag para may feedback kapag hinawakan */
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: blue;
+}
+
+ul.nav li a {
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: darkblue; /* Idinagdag para may feedback */
+    color: white;
+}
+
+header {
+    background-color: skyblue;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: white;
+}
+
+footer {
+    background-color: skyblue ;
+    padding: 5px;
+    text-align: center;
+    color: black;
+}
+
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+</head>
+
+<body>
+<header>
+ <h2>SDIHS</h2>
+ <h3 style="font-size: 18px;"> Santo Domingo Integrated High School</h3>
+</header>
+
+<!-- Navigation Bar - Lahat ay pwede nang ma-click -->
+<ul class="nav">
+<li><a href="" onclick="loadContent('home')">Home</a></li>
+<li><a href="http://127.0.0.1:22029/main/0/storage/emulated/0/Download/2M.html" onclick="loadContent('first')">First Quarter</a></li>
+<li><a href="http://127.0.0.1:22029/main/0/storage/emulated/0/Download/3x.html" onclick="loadContent('second')">Second Quarter</a></li>
+<li><a href="#" onclick="loadContent('about')">About</a></li>
+</ul>
+
+<section>
+<div class="container">
+<nav class="sidebar">
+ <ul>
+<li><a href="#" onclick="loadContent('content')">Content</a></li>
+<li><a href="#" onclick="loadContent('performance')">Performance Standard</a></li>
+<li><a href="#" onclick="loadContent('contentStd')">Content Standard</a></li>
+<li><a href="#" onclick="loadContent('competencies')">Learning Competencies</a></li>
+<li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+</ul>
+</nav>
+
+<article id="content">
+ <h2>Welcome! I-click ang isa sa mga tab sa itaas o kaliwa.</h2>
+</article>
+</div>
+</section>
+
+<footer>
+<p>Fourth Year Student Batch 2025-2026.</p>
+</footer>
+
+<script>
+function loadContent(section) {
+const content = document.getElementById('content');
+
+// Inayos ang mga section names para hindi magkaroon ng problema
+if (section === 'home') {
+content.innerHTML = `
+   <h2>School Profile</h2>
+   <p>Welcome to Santo Domingo Integrated High School!</p>
+`;
+}
+
+else if (section === 'first') {
+content.innerHTML = `
+   <h2>First Quarter</h2>
+   <p>Mga nilalaman para sa Ikalawang Markahan.</p>
+`;
+}
+
+else if (section === 'second') {
+content.innerHTML = `
+   <h2>Second Quarter</h2>
+   <p>Mga nilalaman para sa Ikalawang Markahan.</p>
+`;
+}
+
+else if (section === 'about') {
+content.innerHTML = `
+   <h2>Mga Kasapi ng Grupo</h2>
+   <ul>
+     <li><a href="https://www.facebook.com/share/181UybAz5R/" target="_blank">Jessa Mae Villaruel</a></li>
+     <li><a href="https://www.facebook.com/huzien.moncada" target="_blank">Huzien Moncada</a></li>
+     <li><a href="https://www.facebook.com/share/18AUAUdhxp/" target="_blank">Edralyn Del Pilar</a></li>
+     <li><a href="https://www.facebook.com/share/16dHtg5hmq/" target="_blank">Caila Mae Tingson</a></li>
+     <li><a href="https://www.facebook.com/share/192qiqLcqM/" target="_blank">Anne Jullienne S. Verzosa</a></li>
+   </ul>
+`;
+}
+
+else if (section === 'content') {
+content.innerHTML = `
+   <h2>Content</h2>
+   <p>Mga pangunahing nilalaman ng asignatura.</p>
+    ? 
+`;
+}
+
+else if (section === 'performance') {
+content.innerHTML = `
+   <h2>Performance Standard</h2>
+   <p>Mga pamantayan para sa pagganap ng mag-aaral.</p>
+`;
+}
+
+else if (section === 'contentStd') {
+content.innerHTML = `
+   <h2>Content Standard</h2>
+   <p>Mga nilalaman na dapat matutunan ng mag-aaral.</p>
+`;
+}
+
+else if (section === 'competencies') {
+content.innerHTML = `
+   <h2>Learning Competencies</h2>
+   <p>Mga kakayahan na dapat matamo ng mag-aaral.</p>
+`;
+}
+
+else if (section === 'objectives') {
+content.innerHTML = `
+   <h2>Objectives</h2>
+   <p>Mga layunin ng bawat aralin.</p>
+`;
+}
+}
+</script>
+</body>
+</html>
